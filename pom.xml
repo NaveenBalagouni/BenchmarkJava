@@ -608,9 +608,9 @@
 
     <dependencies>
         <dependency>
-            <groupId>javax</groupId>
-            <artifactId>javaee-api</artifactId>
-            <version>8.0.1</version>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>10.0.0</version>
             <scope>provided</scope>
         </dependency>
 
@@ -959,8 +959,8 @@
                         <configuration>
                             <rules>
                                 <enforceBytecodeVersion>
-                                    <maxJdkVersion>11</maxJdkVersion>
-                                    <message>Dependencies shouldn't require Java 12+.</message>
+                                    <maxJdkVersion>17</maxJdkVersion>
+                                    <message>Dependencies shouldn't require Java 18+.</message>
                                 </enforceBytecodeVersion>
                             </rules>
                             <fail>warn</fail>
@@ -975,7 +975,7 @@
                             <rules>
                                 <requireJavaVersion>
                                     <version>${java.target}</version>
-                                    <message>Benchmark is currently written to support Java 8.</message>
+                                    <message>Benchmark is currently written to support Java 17.</message>
                                 </requireJavaVersion>
                             </rules>
                         </configuration>
@@ -1226,7 +1226,7 @@
 
     <properties>
         <failOnMissingWebXml>false</failOnMissingWebXml>
-        <java.target>8</java.target>
+        <java.target>17</java.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.war.webxml>${basedir}/src/config/web.xml</maven.war.webxml>
@@ -1251,8 +1251,8 @@
         <version.hibernate>3.6.10.Final</version.hibernate>
         <version.spotbugs.maven>4.9.8.2</version.spotbugs.maven>
         <version.spotbugs>4.9.8</version.spotbugs>
-        <!-- Spring 6.x requires Java 17 -->
-        <version.springframework>5.3.39</version.springframework>
+        <!-- Spring 6.x requires Java 17 - Updated to fix CVE-2016-1000027 -->
+        <version.springframework>6.1.15</version.springframework>
         <!-- Tomcat 10 moves from Java EE to Jakarta EE, moving packages javax.* to jakarta.* - code changes likely required to address this change. -->
         <tomcat.major.version>9</tomcat.major.version>
         <version.tomcat>9.0.109</version.tomcat>
